@@ -1,0 +1,23 @@
+{
+  "profile_id": "PRO-WEBNOVEL",
+  "name": "Web Novels & Serialized Translations",
+  "description": "Removes aggregator watermarks, scraper stubs, translator donation banners, and normalizes straight typography & NFC Unicode.",
+  "inherits": ["PRO-DEFAULT"],
+  "detect_hints": {
+    "folders": ["web novels", "the beginning after the end", "omniscient reader", "shadow slave", "reverend insanity"],
+    "publishers": ["wuxiaworld", "webnovel", "novelfull", "lightnovelworld", "boxnovel", "royalroad"],
+    "tags": ["web novel", "webnovel", "litrpg", "progression fantasy"]
+  },
+  "overrides": {
+    "GOV-04_illustration_immune": true,
+    "TXT-01_mat1_strict_retail": true,
+    "TXT-01_strip_webnovel_watermarks": true,
+    "TXT-01_strip_tip_jars_and_kofi": true,
+    "TXT-04_smart_quotes": true,
+    "TXT-04_unicode_nfc_cleanup": true,
+    "VIS-01_cover_mode": "retail_or_tier_b_opt_in",
+    "VIS-01_allow_custom_cover_tier_b": true,
+    "VIS-03_allow_ill1_upscale_non_immune": false
+  },
+  "tier_b_opt_in_titles": []
+}

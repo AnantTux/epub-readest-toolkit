@@ -1,0 +1,33 @@
+{
+  "profile_id": "PRO-LN",
+  "name": "Official Digital Light Novels",
+  "description": "Enforces GOV-04 strict immunity over frontmatter color pin-ups, character sheets, foldouts, and interior illustrations (Yen Press, J-Novel Club, Seven Seas).",
+  "inherits": ["PRO-DEFAULT"],
+  "detect_hints": {
+    "folders": [
+      "light novels",
+      "re zero",
+      "mushoku tensei",
+      "konosuba",
+      "overlord",
+      "baccano",
+      "classroom of the elite",
+      "ascendance of a bookworm",
+      "so i'm a spider"
+    ],
+    "publishers": ["yen press", "yen on", "j-novel club", "seven seas", "airship", "one peace books", "tentai books"],
+    "tags": ["light novel", "isekai", "yen press", "j-novel club"]
+  },
+  "overrides": {
+    "GOV-04_illustration_immune": true,
+    "STR-03_prune_duplicate_opening_cover": false,
+    "STR-03_protect_ln_frontmatter_foldouts": true,
+    "TXT-04_smart_quotes": false,
+    "VIS-01_cover_mode": "retail_only",
+    "VIS-01_allow_custom_cover_tier_b": false,
+    "VIS-03_allow_ill1_upscale_non_immune": false,
+    "VIS-03_realesrgan_default_model": "realesrgan-x4plus-anime",
+    "VIS-04_lossless_asset_diet": false
+  },
+  "tier_b_opt_in_titles": []
+}

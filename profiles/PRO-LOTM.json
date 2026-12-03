@@ -1,0 +1,37 @@
+{
+  "profile_id": "PRO-LOTM",
+  "name": "Lord of the Mysteries & Parameterized Series Frame",
+  "description": "Parameterized Tier B trade-dress template profile anchored to Siam Inter Books retail lineage, with strict interior artwork immunity.",
+  "inherits": ["PRO-DEFAULT"],
+  "detect_hints": {
+    "folders": ["lord of the mysteries", "cuttlefish that loves diving", "circle of inevitability"],
+    "publishers": ["siam inter books"],
+    "tags": ["lord of the mysteries", "lotm"]
+  },
+  "overrides": {
+    "GOV-04_illustration_immune": true,
+    "TXT-01_strip_webnovel_watermarks": true,
+    "TXT-04_smart_quotes": true,
+    "VIS-01_cover_mode": "retail_or_tier_b_opt_in",
+    "VIS-01_allow_custom_cover_tier_b": true,
+    "VIS-03_allow_ill1_upscale_non_immune": false
+  },
+  "template_spec": {
+    "lineage": "Siam Inter Books Digital Trade Dress",
+    "canvas": [1400, 2100],
+    "header_motif": "ornate_volume_crest",
+    "bottom_plinth": true,
+    "double_border": true,
+    "typography": "centered_serif_display",
+    "palette": {
+      "background": "#12151E",
+      "primary_accent": "#C9A25B",
+      "secondary_accent": "#8B2635",
+      "text": "#F5ECD7"
+    }
+  },
+  "tier_b_opt_in_titles": [
+    "lord of the mysteries",
+    "circle of inevitability"
+  ]
+}

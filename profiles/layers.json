@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0",
+  "description": "Layered E-Book Collection Policy Architecture (Lower Layer Index Cannot Be Overridden by Higher Index)",
+  "precedence_order": [
+    "GOV",
+    "STR",
+    "TXT",
+    "VIS",
+    "LIB",
+    "SYNC",
+    "PRO",
+    "OPS"
+  ],
+  "layers": {
+    "GOV": {
+      "index": 0,
+      "name": "Governance & Preservation",
+      "description": "Hard safety barriers, backups, dry-run gates, whitelist preservation, artwork immunity, intake verification, and idempotency.",
+      "rules": {
+        "GOV-01": {
+          "title": "Pristine Backup, Post-Satisfaction Originals Cleanup & Rollback Manifest",
+          "replaces": ["Policy 20", "Policy 37"],
+          "summary": "Save original files in <book>_originals/ or __Backups__/ before destructive writes, log SHA-256 hashes + per-book changelog, and commit Git changes. Once the user is satisfied with the verified result in Readest/EPUBCheck, delete sibling <book>_originals/ folders via manage_backups.py --prune-originals (which enforces central 3-file backup verification first) and update + verify __Backups__/."
+        },
+        "GOV-02": {
+          "title": "Dry-Run Intake Gate & Verification",
+          "replaces": ["Policy 30", "Policy 41 (gate)"],
+          "summary": "Inspect and propose changes via --dry-run / Pass 1 before applying mutations; validate final output with ZIP testzip() and W3C EPUBCheck (0 errors)."
+        },
+        "GOV-03": {
+          "title": "Content Preservation Whitelist (MAT-1 Keep List)",
+          "replaces": ["Policy 8 (keep list)", "Policy 40"],
+          "summary": "Never strip authentic narrative text, copyright/colophon (never delete last copyright), dedications, forewords, maps, appendices, glossaries, author bios, plain-text Also-By lists, or acknowledgments/afterwords. Log borderline items to REVIEW_NEEDED.md."
+        },
+        "GOV-04": {
+          "title": "Interior Artwork & Light Novel Immunity",
+          "replaces": ["Policy 27", "Policy 6 (LN exemption)"],
+          "summary": "Overrides VIS rules (map upscaling and asset diet). Never delete, prune, or lossily recompress official light novel frontmatter pin-ups, color inserts, or immune series interior illustrations unless explicitly unlocked by an approved ILL-1 profile/CLI opt-in."
+        },
+        "GOV-05": {
+          "title": "Idempotency Stamp & Identifier Preservation",
+          "replaces": ["Section 6 (new)"],
+          "summary": "Write OPF <meta name=\"cleaner:policies\"> stamp to avoid double-processing, and strictly preserve primary dc:identifier (UUID/ISBN) across edits so reader annotations never break."
+        }
+      }
+    },
+    "STR": {
+      "index": 1,
+      "name": "Structure, Package & Navigation",
+      "description": "OCF ZIP packaging, W3C EPUBCheck truth, lxml namespace-preserving XML, EPUB 3 metadata/landmarks, and hierarchical TOC.",
+      "rules": {
+        "STR-01": {
+          "title": "OCF ZIP & Mimetype Offset-0 Standard",
+          "replaces": ["Policy 11 (ZIP)", "Policy 41 (ZIP)"],
+          "summary": "mimetype MUST be byte offset 0 and ZIP_STORED; all other entries ZIP_DEFLATED; verify zf.testzip() is None."
+        },
+        "STR-02": {
+          "title": "Namespace-Preserving OPF/XML (lxml + EPUB 3 Refinements)",
+          "replaces": ["Policy 11", "Policy 41", "Policy 39 (OPF)"],
+          "summary": "Use lxml (not stdlib ET) to prevent ns0: corruption; preserve opf: declarations or convert opf:role/opf:file-as cleanly into EPUB 3 <meta refines>; enforce HTML5 DOCTYPE & dcterms:modified; validate with W3C EPUBCheck 5.4.0 (0 errors)."
+        },
+        "STR-03": {
+          "title": "Safe Manifest, Spine, Guide & Archive Removal",
+          "replaces": ["Policy 6 (prune)", "Policy 16"],
+          "summary": "Any removed XHTML/asset must be excised atomically from OPF <manifest>, <spine>, <guide>, toc.ncx, nav.xhtml, and the ZIP container (never deleting last copyright or referenced CSS/fonts)."
+        },
+        "STR-04": {
+          "title": "Complete Hierarchical & Multi-Volume TOC + Landmarks",
+          "replaces": ["Policy 15", "Policy 39 (nav/NCX)", "Section 6 (nested TOC)"],
+          "summary": "Maintain complete nested toc.ncx (sequential playOrder 1..N) and EPUB 3 nav.xhtml (toc + landmarks for cover, toc, bodymatter, titlepage) plus <guide>, supporting nested multi-volume/part hierarchies and visible HTML contents page."
+        }
+      }
+    },
+    "TXT": {
+      "index": 2,
+      "name": "Text, CSS & Typography Hygiene",
+      "description": "Retail front/back matter cleaning (MAT-1), dark mode CSS, font freedom, pop-up footnotes, and paragraph-level typography.",
+      "rules": {
+        "TXT-01": {
+          "title": "Retail Front & Back Matter Standard (MAT-1)",
+          "replaces": ["Policy 8", "Policy 25"],
+          "summary": "Strip store/review prompts, newsletter/QR/social cards, teasers from OTHER books, tip jars (Patreon/Ko-fi/PayPal/Discord), and pirate/conversion junk (Calibre/MSO/data-amzn-* hygiene). Keep About-Author bios and plain-text Also-By lists (strip store URLs)."
+        },
+        "TXT-02": {
+          "title": "Dark Mode CSS Hygiene (Cover & Callout Protected)",
+          "replaces": ["Policy 12"],
+          "summary": "Neutralize hardcoded black/white body/text CSS colors to transparent/inherit while protecting cover wrappers (#000000), title pages, syntax-highlighted code blocks, and decorative callout boxes."
+        },
+        "TXT-03": {
+          "title": "Font Override Freedom & Relative Sizing",
+          "replaces": ["Policy 14"],
+          "summary": "Preserve publisher @font-face rules, drop caps, and embedded fonts while removing rigid !important locks on font-family/font-size/line-height and normalizing fixed px body text sizes."
+        },
+        "TXT-04": {
+          "title": "Paragraph-Aware Typographical Polish & Unicode NFC",
+          "replaces": ["Policy 13", "Policy 23 (FANFIC prose)", "Section 6 (NFC/scenebreak)"],
+          "summary": "Normalize to Unicode NFC, strip zero-width/soft-hyphen/mojibake artifacts, convert scene-break markers to <hr class=\"scenebreak\"/>, and convert straight quotes/--/... cleanly across inline tags at paragraph level while honoring leading apostrophes ('em, 'tis, '90s) and skipping already-curly text."
+        },
+        "TXT-05": {
+          "title": "Native EPUB 3 Pop-up Footnotes & Backlinks",
+          "replaces": ["Policy 9"],
+          "summary": "Inject xmlns:epub, epub:type=\"noteref\" on footnote links, epub:type=\"footnote\" on targets, and role=\"doc-backlink\" on return links while keeping targets reachable in non-popup readers."
+        }
+      }
+    },
+    "VIS": {
+      "index": 3,
+      "name": "Visuals, Covers & Illustrations",
+      "description": "Retail covers (COV-1), comparative placeholder guard (COV-2), structural embedding, HD illustrations (ILL-1), and lossless asset diet.",
+      "rules": {
+        "VIS-01": {
+          "title": "Original Retail Cover Only (COV-1) & Comparative Placeholder Guard (COV-2)",
+          "replaces": ["Policy 1", "Policy 36", "Policy 19 (cover)"],
+          "summary": "Never replace clean retail >=1400x2100 2:3 sRGB covers with AI/custom art. Search Apple Books -> Amazon/Kindle -> Publisher/Kobo/BookWalker/Play -> Open Library/Goodreads. Guard against degraded/placeholder candidates using comparative resolution + dHash/pHash + Shannon entropy (no naive >80% white-pixel rejection). Log misses to COVER_UNRESOLVED.md; Tier B custom/template covers only via explicit per-title opt-in."
+        },
+        "VIS-02": {
+          "title": "Canonical Cover Embedding, Spine-0 Wrapper & Explorer Sync",
+          "replaces": ["Policy 2", "Policy 3", "Policy 4", "Policy 5", "Policy 35"],
+          "summary": "Store canonical cover at Images/cover.jpg (or existing images/cover.jpg) with id=\"cover-image\" properties=\"cover-image\" and <meta name=\"cover\" content=\"cover-image\"/>, paired with cover.xhtml at spine index 0 using preserveAspectRatio=\"xMidYMid meet\" on #000000 ground."
+        },
+        "VIS-03": {
+          "title": "HD Illustration Standard (ILL-1) — Subject to GOV-04 Immunity",
+          "replaces": ["Policy 7", "Policy 10 (illus)", "NEW ILL-1"],
+          "summary": "1) Read-only ILLUSTRATION_AUDIT.csv across all non-cover images. 2) Swap verified higher-res official/community matches using perceptual hash + aspect + mean RGB gates, OR apply Real-ESRGAN denoised upscaling (realesrgan-x4plus-anime / realesr-animevideov3 / realesrgan-x4plus + 0.3 unsharp) gated by >=1.5x Laplacian sharpness variance. Subject strictly to GOV-04 immunity."
+        },
+        "VIS-04": {
+          "title": "Truly Lossless & Idempotent Asset Diet — Subject to GOV-04 Immunity",
+          "replaces": ["Policy 10"],
+          "summary": "Optimize oversized PNGs losslessly (optimize=True, keep only if smaller). Never lossily re-encode JPEGs by default; use jpegtran/jpegoptim when available or skip JPEG lossy recompression unless --allow-lossy AND estimated source quality >90 AND un-stamped."
+        }
+      }
+    },
+    "LIB": {
+      "index": 4,
+      "name": "Library Metadata, Naming & Catalog",
+      "description": "Folder hierarchy, novella placement, universal series tags, strict author/tag isolation, and Git catalog generation.",
+      "rules": {
+        "LIB-01": {
+          "title": "Canonical Folder Hierarchy, Naming & Path Hygiene",
+          "replaces": ["Policy 18", "Policy 19"],
+          "summary": "Separate [Author]/[Series]/ from standalone [Author]/[Title].epub; zero-pad series ('01 - Title.epub'); handle Novellas/Side Stories consistently without conflicting disk ordering; audit Windows MAX_PATH (<240 chars safe margin) and '&' vs 'and' naming consistency."
+        },
+        "LIB-02": {
+          "title": "Universal Series & Isolated Verified Metadata",
+          "replaces": ["Policy 17", "Policy 21 (metadata)", "Policy 33"],
+          "summary": "Populate <dc:description>, <dc:publisher>, <dc:date>, <dc:subject>, calibre:series, calibre:series_index, and EPUB 3 belongs-to-collection (with collection-type=series and group-position); omit series tags on standalones; enforce zero cross-author tag contamination."
+        },
+        "LIB-03": {
+          "title": "Catalog Manifest & Profile Tracking",
+          "replaces": ["Policy 37 (catalog)", "Section 3 (catalog profile)"],
+          "summary": "Maintain deterministic library_catalog.json tracking paths, titles, series, word counts, EPUB versions, Landmarks, dc:identifier, cleaner stamp, and assigned PRO-* profile."
+        }
+      }
+    },
+    "SYNC": {
+      "index": 5,
+      "name": "Readest E-Reader Synchronization",
+      "description": "Selective Readest process control, atomic dual-commit DB writes, content-hash change detection, and <2s fast patch.",
+      "rules": {
+        "SYNC-01": {
+          "title": "Selective Readest Process Control & WebView2 Isolation",
+          "replaces": ["Policy 22 (kill)", "Policy 31", "Policy 32"],
+          "summary": "Use psutil command-line inspection to terminate ONLY Readest.exe and msedgewebview2.exe bound to com.bilingify.readest / EBWebView (never Teams/Outlook/Widgets/Beetroot); relaunch once detached via Task Scheduler (Readest_Runner) with zero background daemons."
+        },
+        "SYNC-02": {
+          "title": "Atomic Dual-Commit Library Database & Progress Preservation",
+          "replaces": ["Policy 21", "Policy 34", "Policy 38"],
+          "summary": "Commit atomically (temp + backup + os.replace) to BOTH Readest/Books/library.json and Readest/library.json. Detect changed EPUBs via (mtime, size, fast_hash). Preserve existing progress [current, total] and Readest pagination; estimate round(wordCount/215) only when missing."
+        },
+        "SYNC-03": {
+          "title": "Targeted Fast-Patch (<2s) & Cache/Thumbnail Invalidation",
+          "replaces": ["Policy 22", "Policy 32", "Policy 35"],
+          "summary": "Sync modified book(s) only by default (ban unrequested --all --thumbs rebuilds); update roaming EPUB/config.json/cover.png, delete stale nav.json, regenerate 512px thumbnails, and purge EBWebView caches."
+        }
+      }
+    },
+    "PRO": {
+      "index": 6,
+      "name": "Collection Profiles",
+      "description": "Per-category rule presets (PRO-DEFAULT, PRO-FANFIC, PRO-LN, PRO-LOTM, PRO-WEBNOVEL). Cannot violate GOV rules.",
+      "rules": {
+        "PRO-DEFAULT": "Standard retail novels: COV-1 retail covers, MAT-1 retail keep-list, straight-quote conversion OFF unless opted in.",
+        "PRO-FANFIC": "AO3/FFN works: TXT-04 smart quotes ON, strip foreign translation link farms & tip jars, preserve author notes/warnings, Tier B custom cover opt-in supported.",
+        "PRO-LN": "Official Light Novels: GOV-04 strict pin-up/foldout/illustration immunity, zero frontmatter cover pruning, lossless-only PNG/SVG checks.",
+        "PRO-LOTM": "Lord of the Mysteries: Parameterized Siam Inter Books Tier B frame template (header motif, double border, plinth, palette) + strict interior art immunity.",
+        "PRO-WEBNOVEL": "Web novels: Aggressive translator/aggregator stub/donation/watermark scrub, TXT-04 smart quotes ON, Chapter 1 boundary verification."
+      }
+    },
+    "OPS": {
+      "index": 7,
+      "name": "Device & Operational Runbooks",
+      "description": "Operational troubleshooting runbooks separated from EPUB collection mutation rules.",
+      "rules": {
+        "OPS-01": {
+          "title": "Readest Progress Reset & Cloud Conflict Mitigation",
+          "replaces": ["Policy 28"],
+          "summary": "Avoid +10,000,000,000ms (~116-day future) timestamp locks! Use minimal forward bump (default +300,000ms / +5 min, configurable) or clean cloud deletion, reset config.json CFI/location, and dual-commit atomically."
+        },
+        "OPS-02": {
+          "title": "Kindle Desktop Cache Purge & Hardware Sync",
+          "replaces": ["Policy 29"],
+          "summary": "Kill Kindle.exe, edit KindleSyncMetadataCache.xml / book_asset.db / LocalState folders carefully, or sideload USB/calibre sidecar covers."
+        },
+        "OPS-03": {
+          "title": "Audiobooks & Read-Along Domain",
+          "replaces": ["Rules 42-46"],
+          "summary": "Separate audiobook pipeline: m4b/mp3 chapterization, Retail Audible cover matching, Whisper/forced-alignment read-along sync."
+        }
+      }
+    }
+  }
+}

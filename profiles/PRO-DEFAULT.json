@@ -1,0 +1,27 @@
+{
+  "profile_id": "PRO-DEFAULT",
+  "name": "Standard Retail Publication",
+  "description": "Baseline policy profile for commercial retail fiction and non-fiction.",
+  "inherits": [],
+  "detect_hints": {
+    "folders": [],
+    "publishers": [],
+    "tags": []
+  },
+  "overrides": {
+    "GOV-04_illustration_immune": false,
+    "STR-03_prune_duplicate_opening_cover": true,
+    "TXT-01_mat1_strict_retail": true,
+    "TXT-01_strip_translation_link_farms": false,
+    "TXT-02_dark_mode_css_hygiene": true,
+    "TXT-03_font_override_freedom": true,
+    "TXT-04_smart_quotes": false,
+    "TXT-04_unicode_nfc_cleanup": true,
+    "TXT-05_popup_footnotes": true,
+    "VIS-01_cover_mode": "retail_only",
+    "VIS-01_allow_custom_cover_tier_b": false,
+    "VIS-03_allow_ill1_upscale_non_immune": true,
+    "VIS-04_lossless_asset_diet": true
+  },
+  "tier_b_opt_in_titles": []
+}

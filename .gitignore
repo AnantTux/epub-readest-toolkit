@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.epub
+*.bak*
+*.log
+*.tmp*
+.env
+tools/

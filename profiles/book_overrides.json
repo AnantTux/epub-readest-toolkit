@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "description": "Declarative per-book exceptions and metadata overrides. Add one-off book exemptions here instead of modifying core pipeline scripts (01-22, epub_core.py).",
+  "books": {
+    "Mark Z. Danielewski/House of Leaves.epub": {
+      "profile": "PRO-DEFAULT",
+      "gov04_illustration_immune": true,
+      "skip_policies": ["TXT-04", "STR-04_rebuild_toc"],
+      "notes": "Ergodic layout and custom Edge/Real-ESRGAN exhibits; preserve typography and TOC verbatim."
+    },
+    "Brian McClellan/Gods of Blood and Powder/01 - Sins of Empire.epub": {
+      "skip_policies": ["MAT-1_prune_pr01"],
+      "notes": "pr01.html is a legitimate GOV-03 Also-By bibliography; keep verbatim."
+    }
+  }
+}
