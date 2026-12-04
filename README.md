@@ -53,9 +53,9 @@ Modular, test-backed Python automation toolchain powered by [`epub_core.py`](./e
 1. **Reuse Before Rewriting**: Chain existing modules (`01`–`22`, `epub_core.py`, `epub_cleaner`, `completeness_auditor`) first; fold reusable edge-case fixes permanently back into `__Scripts__/` + `tests/test_policy_fixes.py`.
 2. **Continuous Singular Backup Updates & Post-Satisfaction `_originals/` Cleanup**: After any user-approved book, cover, script, or documentation change, update and verify the singular 3-file backup; once the user is satisfied with the modified books in Readest/EPUBCheck, delete sibling `<book>_originals/` folders (`--prune-originals`) so File Explorer stays clean:
    ```powershell
-   python "C:\Users\user\Downloads\E-Book Collection\__Scripts__\manage_backups.py" --update --reason "<approved change summary>" --prune-originals
-   python "C:\Users\user\Downloads\E-Book Collection\__Scripts__\manage_backups.py" --verify
+   python manage_backups.py --update --reason "<approved change summary>" --prune-originals
+   python manage_backups.py --verify
    ```
    Never leave duplicate mirror folders, extra ZIPs, or stray `*_changelog.json` / `.bak` clutter in `__Backups__/`, and never delete `<book>_originals/` until the user is satisfied and `__Backups__/` passes verification.
-    *Note:* Any notes covering `backfill_readest_cover_hashes.py` (`SYNC-04`) live alongside [`09_readest_sync_and_metadata.py`](./09_readest_sync_and_metadata.py) and `__Notes__\READEST_METADATA_TROUBLESHOOTING_GUIDE.md`.
-3. **Mandatory Obsidian Vault Logs (`D:\Obsidian\07 - Logs for E-books\`)**: Record any custom/scratch scripts, individual per-book repair logic, root-cause investigations, or pipeline updates in Obsidian format (`YAML frontmatter`, `[[wikilinks]]`, code snippets, and `## Log` footer) inside `D:\Obsidian\07 - Logs for E-books\` so future chats and local AIs have complete engineering context.
+    *Note:* Any notes covering `backfill_readest_cover_hashes.py` (`SYNC-04`) live alongside [`09_readest_sync_and_metadata.py`](./09_readest_sync_and_metadata.py) and `__Notes__/READEST_METADATA_TROUBLESHOOTING_GUIDE.md`.
+3. **Engineering Logs**: Record any custom/scratch scripts, individual per-book repair logic, root-cause investigations, or pipeline updates in your local engineering notes/vault (`YAML frontmatter`, `[[wikilinks]]`, code snippets, and `## Log` footer) so future sessions have complete engineering context.
